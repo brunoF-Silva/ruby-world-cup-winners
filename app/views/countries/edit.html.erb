@@ -1,0 +1,13 @@
+<% content_for :title, "Editing Country" %>
+
+<div class="text-center">
+  <h1>Editing Country</h1>
+</div>
+
+<%= render "form", country: @country %>
+
+<div class="text-center mt-3">
+  <%= link_to "Show this country", @country, class: "btn btn-primary btn-sm me-2" %>
+  <%= link_to "Back to countries", countries_path, class: "btn btn-secondary btn-sm" %>
+</div>
+

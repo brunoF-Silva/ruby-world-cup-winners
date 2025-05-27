@@ -1,0 +1,41 @@
+<% content_for :title, "Title Details" %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4 mb-4" id="<%= dom_id @title %>">
+      <div class="card h-100 d-flex flex-column" style="min-height: 440px;">
+        <% if @title.image_url.present? %>
+          <img src="<%= @title.image_url %>" class="card-img-top" alt="Title image"
+               style="height: 440px; width: 100%; object-fit: contain; background-color: white;">
+        <% else %>
+          <img src="https://via.placeholder.com/300x240?text=No+Image" class="card-img-top" alt="No image available"
+               style="height: 240px; width: 100%; object-fit: cover;">
+        <% end %>
+
+        <div class="card-body flex-grow-1">
+          <h5 class="card-title">Year: <%= @title.year %></h5>
+          <p class="card-text"><strong>Top scorer:</strong> <%= @title.top_scorer %></p>
+        </div>
+
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Host:</strong> <%= @title.host_country %></li>
+          <li class="list-group-item"><strong>Country:</strong> <%= @title.country.name %></li>
+        </ul>
+
+        <div class="card-body mt-auto">
+          <%= link_to "View", title_path(@title), class: "card-link" %>
+          <%= link_to "Edit", edit_title_path(@title), class: "card-link" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-3">
+    <%= link_to "Edit this title", edit_title_path(@title), class: "btn btn-primary btn-sm me-2" %>
+    <%= link_to "Back to titles", titles_path, class: "btn btn-secondary btn-sm me-2" %>
+    <%= button_to "Destroy this title", @title, method: :delete,
+              data: { confirm: "Are you sure?" },
+              class: "btn btn-danger btn-sm" %>
+
+  </div>
+</div>

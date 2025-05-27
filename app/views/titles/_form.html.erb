@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <%= form_with(model: title, local: true) do |form| %>
+        <% if title.errors.any? %>
+          <div class="alert alert-danger">
+            <h6><%= pluralize(title.errors.count, "error") %> prevented this title from being saved:</h6>
+            <ul>
+              <% title.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+        <div class="mb-3">
+          <%= form.label :year %>
+          <%= form.number_field :year, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :host_country %>
+          <%= form.select :host_country, Country::VALID_FIFA_CODES, {}, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :top_scorer %>
+          <%= form.text_field :top_scorer, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :country_id, "Winning Country" %>
+          <%= form.collection_select :country_id, Country.all, :id, :name, {}, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :image_url %>
+          <%= form.text_field :image_url, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="text-center mt-3">
+          <%= form.submit class: "btn btn-success btn-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

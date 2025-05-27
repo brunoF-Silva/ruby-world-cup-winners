@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  year: 1
+  host_country: MyString
+  top_scorer: MyString
+  country: one
+
+two:
+  year: 1
+  host_country: MyString
+  top_scorer: MyString
+  country: two

@@ -1,0 +1,12 @@
+<% content_for :title, "New Title" %>
+
+<div class="text-center">
+  <h1>New Title</h1>
+</div>
+
+<%= render "form", title: @title %>
+
+<div class="text-center mt-3">
+  <%= link_to "Back to Titles", titles_path, class: "btn btn-secondary btn-sm" %>
+</div>
+

@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Countries" %>
+
+<h1>Countries</h1>
+
+<div class="row" id="countries">
+  <% @countries.each do |country| %>
+    <%= render country %>
+  <% end %>
+</div>
+
+<%= link_to "New Country", new_country_path, class: "btn btn-primary mt-3" %>

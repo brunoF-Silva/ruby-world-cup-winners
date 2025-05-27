@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Titles" %>
+
+<h1>Titles</h1>
+
+<div class="row" id="titles">
+  <% @titles.each do |title| %>
+    <%= render title %>
+  <% end %>
+</div>
+
+<%= link_to "New title", new_title_path, class: "btn btn-primary mt-3" %>

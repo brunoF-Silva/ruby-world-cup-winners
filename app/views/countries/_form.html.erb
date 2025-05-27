@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <%= form_with(model: country, local: true) do |form| %>
+        
+        <% if form.object.errors.any? %>
+          <div class="alert alert-danger">
+            <h6><%= pluralize(form.object.errors.count, "error") %> prevented this country from being saved:</h6>
+            <ul>
+              <% form.object.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= form.label :name %>
+          <%= form.text_field :name, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :fifa_code %>
+          <%= form.select :fifa_code, Country::VALID_FIFA_CODES, {}, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :continent %>
+          <%= form.select :continent, Country::VALID_CONTINENTS.map { |c| [c.tr("_", " "), c] }, {}, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :image_url %>
+          <%= form.text_field :image_url, class: "form-control form-control-sm" %>
+        </div>
+
+        <div class="text-center mt-3">
+          <%= form.submit class: "btn btn-success btn-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
